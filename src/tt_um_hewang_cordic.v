@@ -1,5 +1,5 @@
 /*
- * TinyTapeout: TinyCord - serial CORDIC DSP coprocessor.
+ * TinyTapeout: TinyCord - compact 1-tile serial CORDIC DSP coprocessor.
  *
  * Pin map:
  *   ui_in[3]   : UART RX (RP2040 USB-serial, TT Commander standard)
@@ -77,23 +77,17 @@ module tt_um_hewang_cordic (
   wire       busy;
   wire [1:0] op_echo;
 
-  tcu_uart_rx u_rx (
+  tcc_uart u_uart (
     .clk     (clk),
     .rst_n   (rst_n),
     .div16   (div16),
     .rx      (r_s1),
     .rx_valid(rx_valid),
-    .rx_data (rx_data)
-  );
-
-  tcu_uart_tx u_tx (
-    .clk   (clk),
-    .rst_n (rst_n),
-    .DIVBIT({div16, 4'b0000}),
-    .load  (tx_load),
-    .data  (tx_data),
-    .tx    (uart_tx),
-    .busy  (tx_busy)
+    .rx_data (rx_data),
+    .tx_load (tx_load),
+    .tx_data (tx_data),
+    .tx      (uart_tx),
+    .tx_busy (tx_busy)
   );
 
   tcc_cordic u_core (

@@ -11,7 +11,7 @@
 - **OP `0x01` (ROT)**: Full-circle `[-π, π)` vector rotation (`cos`/`sin` and 2D rotation) in Q15 fixed-point
 - **OP `0x02` (VEC)**: 4-quadrant vectoring (`hypot(x, y)` magnitude + `atan2(y, x)`) with output saturation
 - **OP `0x03` (DIV)**: Exact nearest-integer rounded Q15 signed division (`y / x` for `|y| < |x|`)
-- **Multiplier-free**: 18-bit shared datapath with 6-cycle sequential CSD gain compensation (`1/K ≈ 0.607253`)
+- **Multiplier-free & ultra-compact**: Bit-serial 18-bit shift-register datapath (~13.9k µm² in IHP SG13CMOS5L, ~958 standard cells) with 6-pass CSD gain compensation (`1/K ≈ 0.607253`) and half-duplex UART
 - **Zero external hardware**: Connects directly to the Tiny Tapeout demo board RP2040 USB-serial pins (`ui[3]` RX, `uo[4]` TX) at 115,200 baud @ 50 MHz (plus 230.4k / 460.8k / 1.56M baud presets on `ui[1:0]`)
 
 ## Local Simulation

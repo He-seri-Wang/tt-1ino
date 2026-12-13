@@ -21,10 +21,10 @@ You can also include images in this folder and reference them in the markdown. E
 
 - **Fixed-point format**: 16-bit two's-complement Q15 (`1.0 ≈ 32767`, `-1.0 = -32768`). Angles are scaled so `π = 32768` (`π/2 = 16384`, `π/4 = 8192`). All outputs saturate to `[-32768, 32767]`.
 - **Architecture**:
-  - 18-bit signed internal datapath (`cx`, `cy`, `cz`) shared across UART frame buffering, CORDIC iteration, gain compensation, and UART response streaming to minimize flip-flop count for a single tile.
+  - Bit-serial 18-bit signed shift-register datapath (`cx`, `cy`, `cz`) with three 1-bit full adders/subtractors and 1-bit shift-tap muxes, plus a half-duplex UART sharing a single baud counter and shift register (~13,900 µm², comfortably fits 1×1 IHP SG13CMOS5L tile).
   - Full-circle `[-π, π)` support via quadrant folding in `C_PREP` (ROT folds `|z| ≥ π/2`; VEC pre-rotates `x < 0` by `±90°`; DIV normalizes `x ≥ 0`).
-  - 16 iterations in `C_ITER`: circular CORDIC for ROT/VEC, non-restoring binary division with exact remainder-sign rounding for DIV.
-  - Multiplier-free gain compensation (`1/K ≈ 0.607253`) using a 6-cycle sequential CSD schedule (`2⁻¹ + 2⁻³ - 2⁻⁶ - 2⁻⁹ - 2⁻¹² + 2⁻¹⁴`) that reuses the existing barrel shifters and accumulators.
+  - 16 iterations in `C_ITER` (18 clock cycles/iteration): circular CORDIC for ROT/VEC, non-restoring binary division with exact remainder-sign rounding for DIV.
+  - Multiplier-free gain compensation (`1/K ≈ 0.607253`) using a 6-pass bit-serial CSD schedule (`2⁻¹ + 2⁻³ - 2⁻⁶ - 2⁻⁹ - 2⁻¹² + 2⁻¹⁴`) reusing the same shift-tap muxes and 1-bit adders.
 
 ### UART Protocol (8N1, Big-Endian 16-bit Words)
 
